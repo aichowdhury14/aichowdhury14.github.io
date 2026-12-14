@@ -20,6 +20,8 @@
     github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>',
     scholar: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27A7.5 7.5 0 0 0 12 9.5a7.5 7.5 0 0 0-6.76 4.27ZM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/></svg>',
     researchgate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16V8h2.5a2 2 0 0 1 0 4H8m2.5 0 2 4M18 9.5a1.8 1.8 0 0 0-3 1.3v2.4a1.8 1.8 0 0 0 3 1.3V12h-1.4"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5Z"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>',
@@ -91,6 +93,7 @@
       { label: "GitHub", href: p.social.github, icon: ICONS.github, value: `@${lastSegment(p.social.github)}` },
       { label: "Google Scholar", href: p.social.scholar, icon: ICONS.scholar, value: "Citation profile" },
       { label: "ResearchGate", href: p.social.researchgate, icon: ICONS.researchgate, value: "Research profile" },
+      { label: "YouTube", href: p.social.youtube, icon: ICONS.youtube, value: `${d.channel.name} · ${d.channel.handle}` },
     ];
     const heroSocial = $("#hero-social");
     socials.forEach((s) => {
@@ -595,6 +598,54 @@
     });
   }
 
+  /* ---------- YouTube channel (feature card in Talks & Teaching) ---------- */
+  function renderChannel() {
+    const c = d.channel;
+    const wrap = $("#talks-channel");
+    if (!c || !wrap) return;
+    const videos = c.videos.filter((v) => !v.short);
+    const shorts = c.videos.filter((v) => v.short);
+    const watchUrl = (v) => (v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
+    const tile = (v) => `
+      <a class="yt-tile${v.short ? " yt-short" : ""}" href="${watchUrl(v)}" target="_blank" rel="noopener">
+        <span class="yt-thumb">
+          <img src="${v.thumb}" alt="" width="${v.short ? 270 : 640}" height="${v.short ? 480 : 360}" loading="lazy">
+          <span class="yt-play" aria-hidden="true">${ICONS.play}</span>
+          <span class="yt-badge">${v.short ? "Short" : v.duration}</span>
+        </span>
+        <span class="yt-title">${v.title}</span>
+      </a>`;
+    wrap.appendChild(
+      el(
+        "article",
+        "channel-card reveal",
+        `<a class="channel-banner" href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+           <img src="${c.banner}" alt="" width="1600" height="265" loading="lazy">
+         </a>
+         <div class="channel-body">
+           <div class="channel-head">
+             <img class="channel-avatar" src="${c.avatar}" alt="${c.name} logo" width="128" height="128" loading="lazy">
+             <div class="channel-id">
+               <span class="talk-type talk-video"><span class="talk-icon">${ICONS.youtube}</span>YouTube channel</span>
+               <h3 class="channel-name">${c.name}</h3>
+               <div class="channel-handle">${c.handle} · ${c.tagline}</div>
+             </div>
+             <div class="channel-actions">
+               <a class="btn btn-primary btn-sm" href="${c.url}" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+               <a class="btn btn-ghost btn-sm" href="${c.url}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+             </div>
+           </div>
+           <p class="channel-desc">${c.description}</p>
+           <div class="channel-label">Featured videos</div>
+           <div class="yt-grid${shorts.length ? "" : " yt-grid-videos-only"}">
+             <div class="yt-videos">${videos.map(tile).join("")}</div>
+             ${shorts.length ? `<div class="yt-shorts">${shorts.map(tile).join("")}</div>` : ""}
+           </div>
+         </div>`
+      )
+    );
+  }
+
   /* ---------- Skills ---------- */
   const SKILL_ICONS = {
     "Programming & Web": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M13 4l-2 16"/></svg>',
@@ -987,6 +1038,7 @@
     renderCareerTimeline();
     renderProjects();
     renderTalks();
+    renderChannel();
     renderSkills();
     renderAcademicProjects();
     renderCertificateGallery();

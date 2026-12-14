@@ -1291,6 +1291,77 @@ section { padding: 76px 0; scroll-margin-top: 72px; }
 }
 .talk-featured .talk-link:hover { text-decoration: none; box-shadow: 0 8px 20px -8px rgba(208, 128, 63, 0.7); }
 
+/* ---------- YouTube channel card ---------- */
+.talk-video { --type-color: #ff4e45; }
+.talk-video .talk-icon { color: #fff; }
+.channel-card {
+  margin-bottom: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev-1);
+  overflow: hidden;
+}
+.channel-banner { display: block; background: #0d1530; }
+.channel-banner img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 265; object-fit: cover; }
+.channel-body { padding: 24px 26px 26px; }
+.channel-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.channel-avatar { width: 56px; height: 56px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px var(--bg-elev-1), 0 0 0 4px var(--border); }
+.channel-id { flex: 1; min-width: 200px; }
+.channel-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-top: 8px; }
+.channel-handle { font-size: 0.86rem; color: var(--text-dim); margin-top: 2px; }
+.channel-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.channel-desc { color: var(--text-dim); font-size: 0.94rem; margin-top: 16px; max-width: 72ch; }
+.channel-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin: 22px 0 12px; }
+
+/* 2:3 keeps the stretched Shorts close to their native 9:16 shape */
+.yt-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; }
+.yt-videos { display: flex; flex-direction: column; gap: 16px; }
+.yt-shorts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; }
+.yt-grid-videos-only { grid-template-columns: 1fr; }
+.yt-grid-videos-only .yt-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.yt-tile { display: flex; flex-direction: column; gap: 9px; color: var(--text); min-width: 0; }
+.yt-thumb {
+  position: relative; display: block; overflow: hidden;
+  aspect-ratio: 16 / 9; border-radius: 12px;
+  background: var(--bg-elev-2); border: 1px solid var(--border);
+}
+.yt-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+/* Shorts stretch to the height of the videos column beside them */
+.yt-short .yt-thumb { flex: 1; aspect-ratio: auto; min-height: 220px; }
+.yt-play {
+  position: absolute; left: 50%; top: 50%;
+  width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(10, 22, 36, 0.72); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  opacity: 0; transform: scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+.yt-play svg { width: 20px; height: 20px; margin-left: 2px; }
+.yt-badge {
+  position: absolute; right: 8px; bottom: 8px;
+  padding: 2px 7px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.78); color: #fff;
+  font: 600 0.72rem var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.yt-title { font-size: 0.9rem; font-weight: 650; line-height: 1.35; min-height: 2.7em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.yt-tile:hover .yt-title, .yt-tile:focus-visible .yt-title { color: var(--accent-link); }
+.yt-tile:hover .yt-play, .yt-tile:focus-visible .yt-play { opacity: 1; transform: scale(1); background: #ff0033; border-color: transparent; }
+@media (hover: none) { .yt-play { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .yt-tile:hover .yt-thumb img { transform: scale(1.04); }
+}
+@media (max-width: 760px) {
+  .channel-banner img { aspect-ratio: auto; height: 96px; }
+  .channel-body { padding: 20px 18px 22px; }
+  .channel-actions { width: 100%; }
+  .channel-actions .btn { flex: 0 0 auto; justify-content: center; white-space: nowrap; }
+  .channel-actions .btn-primary { flex: 1 1 auto; }
+  .yt-grid { grid-template-columns: 1fr; }
+  .yt-short .yt-thumb { flex: none; aspect-ratio: 9 / 16; min-height: 0; }
+  .yt-short .yt-title { -webkit-line-clamp: 3; min-height: 4.05em; }
+}
+
 /* ============================================================
    Contact
    ============================================================ */
