@@ -701,7 +701,6 @@ const PORTFOLIO_DATA = {
   },
 
   // YouTube channel, shown as a feature card in Talks & Teaching.
-  // "videos" is a hand-picked list (not "latest"), so it never goes stale; swap entries freely.
   channel: {
     name: "InferLoop",
     handle: "@Inferloop-ai",
@@ -711,12 +710,6 @@ const PORTFOLIO_DATA = {
     tagline: "How real AI systems work, animated.",
     description:
       "My YouTube channel of short, visual explainers on AI, machine learning, LLMs, RAG, AI agents, data engineering and MLOps. Complex systems taken apart one piece at a time, with a new video every week.",
-    videos: [
-      { id: "sGLRQKYeu9U", title: "AI vs Machine Learning vs Deep Learning — Explained Simply", duration: "6:11", thumb: "assets/img/youtube/ai-ml-dl.webp" },
-      { id: "4tJkhZZfarQ", title: "Welcome to InferLoop: How Real AI Systems Work", duration: "0:55", thumb: "assets/img/youtube/welcome.webp" },
-      { id: "EE8OLOa3Xto", title: "Why AI can't count the R's in \"strawberry\"", short: true, thumb: "assets/img/youtube/short-strawberry.webp" },
-      { id: "GoydwW_nIFY", title: "How does AI actually work?", short: true, thumb: "assets/img/youtube/short-how-ai-works.webp" },
-    ],
   },
 
   // Talks, teaching, press, and milestones. type: Teaching | Talk | Press | Judge | Milestone.
